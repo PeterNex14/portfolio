@@ -7,7 +7,7 @@ import {
     BiLogoTypescript,
 } from "react-icons/bi";
 import { DiDart } from "react-icons/di";
-import { FaCss3Alt, FaDatabase, FaNodeJs } from "react-icons/fa";
+import { FaCss3Alt, FaDatabase } from "react-icons/fa";
 import { FaHtml5, FaFlutter } from "react-icons/fa6";
 import {
     RiJavascriptFill,
@@ -15,7 +15,7 @@ import {
     RiSupabaseFill,
     RiTailwindCssFill,
 } from "react-icons/ri";
-import { SiJetpackcompose, SiKotlin, SiPostman } from "react-icons/si";
+import { SiGo, SiJetpackcompose, SiKotlin, SiPostman } from "react-icons/si";
 import { TbBrandReactNative } from "react-icons/tb";
 import { motion } from "framer-motion";
 
@@ -30,7 +30,7 @@ export default function SkillsSection() {
     ];
 
     const backend = [
-        { icon: <FaNodeJs className="w-8 h-8" />, label: "Node.JS" },
+        { icon: <SiGo className="w-8 h-8" />, label: "Golang" },
         { icon: <BiLogoSpringBoot className="w-8 h-8" />, label: "Spring" },
         { icon: <BiLogoPostgresql className="w-8 h-8" />, label: "PostgreSQL" },
         { icon: <RiSupabaseFill className="w-8 h-8" />, label: "Supabase" },

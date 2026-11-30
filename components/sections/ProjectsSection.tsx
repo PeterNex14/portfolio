@@ -7,6 +7,26 @@ import { motion } from "framer-motion";
 export default function ProjectsSection() {
     const projects = [
         {
+            title: "KiosKecil (Kiosku POS Platform)",
+            description: "End-to-end POS and inventory platform for small retail shops (warung), combining a Kotlin Android app (Kiosku), Go microservices with PostgreSQL database-per-service, and system architecture planning.",
+            image: "/kioskecil.png",
+            link: "https://github.com/PeterNex14/kioskecil-microservice",
+            type: "web",
+            tech: ["Kotlin", "Go", "PostgreSQL", "Docker", "SQLC", "Microservices"],
+            scale: "scale-150",
+            offset: "bottom-[12%] left-0"
+        },
+        {
+            title: "Cyclistic Bike-Share Case Study",
+            description: "Google Data Analytics capstone analyzing 6.8M+ Chicago bike-share trips to uncover rider behavior and drive annual membership conversion.",
+            image: "/cyclistic-case-study.png",
+            link: "https://github.com/PeterNex14/cyclistic-case-study",
+            type: "data",
+            tech: ["Python", "Pandas", "Matplotlib", "Seaborn", "Jupyter"],
+            scale: "scale-150",
+            offset: "bottom-[12%] left-0"
+        },
+        {
             title: "Dicoding Events App",
             description: "Android application providing information about upcoming events from Dicoding. Explore, bookmark, and receive notifications.",
             image: "/dicoding-events.png",
@@ -189,7 +209,7 @@ export default function ProjectsSection() {
                                 {/* Ambient Radial Glow behind the image */}
                                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(249,115,22,0.15),transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
                                 
-                                <div className={`absolute ${project.offset} ${project.scale} ${project.type !== 'mobile' && project.type !== 'web' ? 'w-[130%] h-[50%]' : 'w-full h-[60%]'}`}>
+                                <div className={`absolute ${project.offset} ${project.scale} ${project.type !== 'mobile' && project.type !== 'web' && project.type !== 'data' ? 'w-[130%] h-[50%]' : 'w-full h-[60%]'}`}>
                                     <Image
                                         src={project.image}
                                         alt={project.title}

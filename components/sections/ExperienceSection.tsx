@@ -5,6 +5,16 @@ import { motion } from "framer-motion";
 export default function ExperienceSection() {
     const experiences = [
         {
+            role: "Customer Support Engineer (On-site)",
+            company: "PT Visionet Data International",
+            period: "3-Month Contract · Manado",
+            description: [
+                "Provided dedicated enterprise IT managed services and tier-2/tier-3 technical incident escalation, analyzing root causes and delivering rapid resolutions for complex hardware, software, and network incidents.",
+                "Proactively monitored system health and operational infrastructure to identify performance bottlenecks, successfully mitigating risks and preventing critical service downtime.",
+                "Guided enterprise clients through systematic troubleshooting workflows while creating comprehensive resolution documentation and standard operating procedures (SOPs) to ensure strict adherence to Service Level Agreements (SLAs)."
+            ]
+        },
+        {
             role: "Software Developer Intern (Hybrid)",
             company: "Renify",
             period: "July 2024 – September 2024",
