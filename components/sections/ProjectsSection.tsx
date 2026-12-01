@@ -4,15 +4,37 @@ import Link from "next/link";
 import { FiArrowUpRight, FiGithub } from "react-icons/fi";
 import { motion } from "framer-motion";
 
+interface ProjectLink {
+    label: string;
+    url: string;
+}
+
+interface Project {
+    title: string;
+    description: string;
+    image: string;
+    link: string;
+    links?: ProjectLink[];
+    type: string;
+    tech: string[];
+    scale: string;
+    offset: string;
+}
+
 export default function ProjectsSection() {
-    const projects = [
+    const projects: Project[] = [
         {
-            title: "KiosKecil (Kiosku POS Platform)",
-            description: "End-to-end POS and inventory platform for small retail shops (warung), combining a Kotlin Android app (Kiosku), Go microservices with PostgreSQL database-per-service, and system architecture planning.",
-            image: "/kioskecil.png",
-            link: "https://github.com/PeterNex14/kioskecil-microservice",
+            title: "SakuUsaha",
+            description: "Full-stack POS and business management ecosystem for small retail shops, uniting a Next.js 16 owner dashboard, an offline-first Kotlin + Jetpack Compose Android POS, and a Go 1.24 + PostgreSQL 16 REST API.",
+            image: "/sakuusaha.png",
+            link: "#",
+            links: [
+                { label: "Web", url: "https://github.com/PeterNex14/sakuusaha-web" },
+                { label: "Mobile", url: "https://github.com/PeterNex14/sakuusaha-mobile" },
+                { label: "Backend", url: "https://github.com/PeterNex14/sakuusaha-backend" },
+            ],
             type: "web",
-            tech: ["Kotlin", "Go", "PostgreSQL", "Docker", "SQLC", "Microservices"],
+            tech: ["Next.js", "Kotlin", "Jetpack Compose", "Go", "PostgreSQL"],
             scale: "scale-150",
             offset: "bottom-[12%] left-0"
         },
@@ -177,7 +199,7 @@ export default function ProjectsSection() {
                             <div className="absolute inset-0 bg-gradient-to-br from-orange-500/20 via-transparent to-rose-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
                             <div className="flex flex-row justify-between items-start gap-4 z-10 w-full">
-                                <div className="flex-1 w-full max-w-[85%]">
+                                <div className={`flex-1 w-full ${project.links ? '' : 'max-w-[85%]'}`}>
                                     <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2 line-clamp-2 transition-colors group-hover:text-orange-600">
                                         {project.title}
                                     </h3>
@@ -191,8 +213,24 @@ export default function ProjectsSection() {
                                             </span>
                                         ))}
                                     </div>
+                                    {project.links && project.links.length > 0 && (
+                                        <div className="flex flex-wrap gap-2 mt-4">
+                                            {project.links.map((repo) => (
+                                                <Link
+                                                    key={repo.url}
+                                                    href={repo.url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-semibold text-gray-700 bg-gray-100 hover:bg-gray-900 hover:text-white rounded-full transition-colors duration-300"
+                                                >
+                                                    <FiGithub className="w-3.5 h-3.5" />
+                                                    <span>{repo.label}</span>
+                                                </Link>
+                                            ))}
+                                        </div>
+                                    )}
                                 </div>
-                                {project.link !== "#" && (
+                                {!project.links && project.link !== "#" && (
                                     <Link href={project.link} target="_blank" rel="noopener noreferrer" className="shrink-0 mt-1" aria-label="View Source">
                                         <div className="flex items-center justify-center w-10 h-10 bg-gray-100 hover:bg-gray-900 rounded-full transition-colors duration-300 group/btn">
                                             {project.link.includes('github') ? (
